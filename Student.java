@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 public class Student{
+ static int number=0;
  private String  name;
  private String last_name;
  private String city;
@@ -14,6 +15,7 @@ public class Student{
   this.city=city;
   this.age=age;
   this.grade=grade;
+  this.number=number+1;
  }
  static Student create_student(){
   System.out.println("Enter Student name");
@@ -30,8 +32,18 @@ public class Student{
   students.add(s);
   return s;
  }
+ static void show_students(){
+  for (Student s:students){
+   System.out.println("Student number:"+s.number);
+   System.out.println("Name:"+s.name);
+   System.out.println("Age:"+s.age);
+   System.out.println("City:"+s.city);
+   System.out.println("Age:"+s.age);
+  System.out.println("Grade:"+s.grade);}
+ }
 public static void main (String[] args) {
 Student s=create_student();
+show_students();
 System.out.println("Successfuly created student!");
 }
 };
