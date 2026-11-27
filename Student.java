@@ -42,8 +42,31 @@ public class Student{
   System.out.println("Grade:"+s.grade);}
  }
 public static void main (String[] args) {
-Student s=create_student();
-show_students();
-System.out.println("Successfuly created student!");
+  int input=-1;
+ while (input != 3) {
+  System.out.println("1->Create Student");
+  System.out.println("2->Show students");
+  System.out.println("3->Quit");
+  System.out.println("Enter your choice!");
+   input = sc.nextInt();
+   sc.nextLine();
+  switch (input) {
+   case (1):
+    create_student();
+    break;
+
+   case (2):
+    show_students();
+    break;
+
+   case (3):
+    System.out.println("Goodbye!");
+    break;
+
+   default:
+    System.out.println("Enter a valid number!");
+    break;
+  }
+ }
 }
 };
