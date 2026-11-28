@@ -1,4 +1,4 @@
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Scanner;
 public class Student{
  static int number=0;
@@ -7,7 +7,7 @@ public class Student{
  private String city;
  private int age;
  private double grade;
- static ArrayList<Student> students=new ArrayList<Student>();
+ static HashMap<Integer,Student> students=new HashMap<>();
  static Scanner sc=new Scanner(System.in);
  Student(String name,String last_name,String city,int age,double grade){
   this.name=name;
@@ -15,7 +15,7 @@ public class Student{
   this.city=city;
   this.age=age;
   this.grade=grade;
-  this.number=number+1;
+  number++;
  }
  static Student create_student(){
   System.out.println("Enter Student name");
@@ -29,18 +29,21 @@ public class Student{
   System.out.println("Enter the student's grade");
   double grade=sc.nextDouble();
   Student s=new Student(name,last_name,city,age,grade);
-  students.add(s);
+  students.put(number,s);
   return s;
  }
  static void show_students(){
-  for (Student s:students){
-   System.out.println("Student number:"+s.number);
+  for (var entry:students.entrySet()){
+   int id=entry.getKey();
+   Student s=entry.getValue();
+   System.out.println("Student number:"+id);
    System.out.println("Name:"+s.name);
    System.out.println("Age:"+s.age);
    System.out.println("City:"+s.city);
    System.out.println("Age:"+s.age);
   System.out.println("Grade:"+s.grade);}
  }
+
 public static void main (String[] args) {
   int input=-1;
  while (input != 3) {
@@ -54,7 +57,6 @@ public static void main (String[] args) {
    case (1):
     create_student();
     break;
-
    case (2):
     show_students();
     break;
