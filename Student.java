@@ -43,13 +43,24 @@ public class Student{
    System.out.println("Age:"+s.age);
   System.out.println("Grade:"+s.grade);}
  }
+ static void delete_student(){
+  int id;
+  System.out.println("Enter the id of the student to delete!");
+  id=sc.nextInt();
+  if (id<=0||id>number){
+   System.out.println("Invalid id!");
+   return ;
+  }
+  students.remove(id);
+ }
 
 public static void main (String[] args) {
   int input=-1;
- while (input != 3) {
+ while (input != 4) {
   System.out.println("1->Create Student");
   System.out.println("2->Show students");
-  System.out.println("3->Quit");
+  System.out.println("3->Delete Student");
+  System.out.println("4->Exit");
   System.out.println("Enter your choice!");
    input = sc.nextInt();
    sc.nextLine();
@@ -62,9 +73,10 @@ public static void main (String[] args) {
     break;
 
    case (3):
-    System.out.println("Goodbye!");
+    delete_student();
     break;
-
+   case(4):
+    System.out.println("Goodbye!");
    default:
     System.out.println("Enter a valid number!");
     break;
