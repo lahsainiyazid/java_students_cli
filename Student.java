@@ -58,6 +58,7 @@ static void update_sutudent() {
  int id;
  System.out.println("Enter the id of the student to update!");
  id = sc.nextInt();
+ sc.nextLine();
  if (id <= 0 || id > number) {
  System.out.println("Invalid id!");
  return ;}
@@ -79,7 +80,7 @@ static void update_sutudent() {
 }
 public static void main (String[] args) {
   int input=-1;
- while (input != 4) {
+ while (input != 5) {
   System.out.println("1->Create Student");
   System.out.println("2->Show students");
   System.out.println("3->Delete Student");
